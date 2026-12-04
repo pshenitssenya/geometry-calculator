@@ -1,27 +1,31 @@
 def two_sum_bruteforce(lst, S):
     n = len(lst)
-    result = []
+    ops = 0
     for i in range(n):
         for j in range(i + 1, n):
+            ops += 1
             if lst[i] + lst[j] == S:
-                result.append ((lst[i], lst[j]))
-    return result
+                return (lst[i], lst[j]), ops
+    return None, ops
 def two_sum_two_pointers(lst, S):
     left = 0
     right = len(lst) - 1
-    result = []
+    ops = 0
     while left < right:
+        ops += 1
         cur = lst[left] + lst[right]
+
         if cur == S:
-            result.append((lst[left], lst[right]))
-            left += 1
-            right -= 1
+            return (lst[left], lst[right]), ops
         elif cur < S:
             left += 1
         else:
             right -= 1
-    return result
+    return None, ops
+
 lst = [1, 3, 4, 6, 8, 10]
-S = 11
-print("Перебор пар:", two_sum_bruteforce(lst, S))
-print("Два указателя:", two_sum_two_pointers(lst, S))
+S = 10
+res1, ops1 = two_sum_bruteforce(lst, S)
+res2, ops2 = two_sum_two_pointers(lst, S)
+print(f"Перебор пар: результат {res1}, сделано операций: {ops1}")
+print(f"Два указателя: результат {res2}, сделано операций: {ops2}")

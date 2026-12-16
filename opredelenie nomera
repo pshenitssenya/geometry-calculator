@@ -1,0 +1,11 @@
+def determine_task_number(surname: str) -> int:
+    vowels = set("аеёиоуыэюя")
+    count = sum(1 for ch in surname.lower() if ch in vowels)
+    task_number = (count * 15) % 17
+    print(f"Фамилия: {surname}")
+    print(f"Количество гласных: {count}")
+    print(f"Результат: ({count} * 15) % 17 = {task_number}")
+    return task_number
+surname = input("Введите фамилию: ")
+number = determine_task_number(surname)
+print("Ваш номер задачи:", number)

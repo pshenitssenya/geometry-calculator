@@ -1,0 +1,14 @@
+#вариант 11
+def sum_by_category(items):
+    result = {}
+    for category, amount in items:
+        result[category] = result.get(category, 0) + amount
+    return result
+data = [
+    ("еда", 100),
+    ("транспорт", 50),
+    ("еда", 200),
+    ("книги", 30),
+    ("транспорт", 70)
+]
+print(sum_by_category(data))
